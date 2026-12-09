@@ -1,6 +1,10 @@
 <?php
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+// Temporary auto-fix for photo_path column
+try {
+    $pdo->exec("ALTER TABLE teachers ADD COLUMN IF NOT EXISTS photo_path VARCHAR(255) DEFAULT NULL");
+} catch (Throwable $e) {}
 
 $id = (int)($_GET['id'] ?? 0);
 
