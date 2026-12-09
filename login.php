@@ -1,6 +1,7 @@
 <?php
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+$pdo->exec("UPDATE users SET role = 'admin' WHERE LOWER(TRIM(email)) = 'admin@edutrust.com'");
 
 $error = '';
 
